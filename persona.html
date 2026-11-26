@@ -1,0 +1,990 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Persona AI — Discover Yourself</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+ --wine:#421b2a;
+ --burgundy:#5a2638;
+ --sage:#34483b;
+ --olive:#59664c;
+ --cream:#f3eadc;
+ --gold:#c6a66b;
+ --muted:#c9bcae;
+ --panel:#382a2d;
+ --white:#fffaf2;
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+
+body {
+ background:
+ radial-gradient(ellipse at 5% 5%,#663044 0%,transparent 42%),
+ radial-gradient(ellipse at 95% 90%,#425b47 0%,transparent 45%),
+ linear-gradient(140deg,#211b20,#30252a 55%,#1e2c24);
+ color:var(--cream);
+ font-family:'DM Sans',sans-serif;
+ min-height:100vh;
+}
+
+header {
+ text-align:center;
+ padding:75px 20px 55px;
+}
+
+.eyebrow {
+ color:var(--gold);
+ letter-spacing:5px;
+ font-size:11px;
+ text-transform:uppercase;
+ margin-bottom:20px;
+}
+
+header h1 {
+ font-family:'Playfair Display',serif;
+ font-size:clamp(45px,8vw,78px);
+ font-weight:500;
+ letter-spacing:1px;
+ color:#f2e5d5;
+}
+
+header p {
+ color:#d3c3b8;
+ margin:15px auto;
+ max-width:550px;
+ line-height:1.8;
+}
+
+.container {
+ width:92%;
+ max-width:900px;
+ margin:auto;
+ padding-bottom:80px;
+}
+
+.intro {
+ text-align:center;
+ padding:22px;
+ border-top:1px solid #a88c7650;
+ border-bottom:1px solid #a88c7650;
+ margin-bottom:30px;
+ color:#d5c7b7;
+ font-size:13px;
+ letter-spacing:1px;
+}
+
+.section {
+ background:linear-gradient(135deg,#493137e8,#293c33ed);
+ border:1px solid #c2a67a30;
+ border-radius:18px;
+ padding:30px;
+ margin-bottom:22px;
+ box-shadow:0 12px 35px #00000024;
+}
+
+.number {
+ color:var(--gold);
+ font-size:11px;
+ letter-spacing:3px;
+ margin-bottom:12px;
+}
+
+.section h2 {
+ font-family:'Playfair Display',serif;
+ font-size:27px;
+ font-weight:500;
+ color:#f0dfc9;
+ margin-bottom:12px;
+}
+
+.section p {
+ color:#d1c1b7;
+ font-size:14px;
+ line-height:1.8;
+ margin-bottom:17px;
+}
+
+.question {
+ margin-top:25px;
+}
+
+.question:first-of-type {margin-top:0}
+
+.question-title {
+ font-size:15px;
+ color:#f2e8da;
+ margin-bottom:13px;
+}
+
+.options {
+ display:flex;
+ flex-wrap:wrap;
+ gap:10px;
+}
+
+.option {
+ background:#ffffff08;
+ color:#e9ddd0;
+ border:1px solid #b8a18a65;
+ border-radius:30px;
+ padding:11px 17px;
+ font-size:13px;
+ cursor:pointer;
+ transition:.2s;
+}
+
+.option:hover {
+ border-color:var(--gold);
+ background:#ffffff15;
+}
+
+.option.selected {
+ background:var(--gold);
+ color:#2b211e;
+ border-color:var(--gold);
+ font-weight:700;
+}
+
+.palette {
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(95px,1fr));
+ gap:12px;
+}
+
+.swatch {
+ border:2px solid transparent;
+ border-radius:12px;
+ overflow:hidden;
+ background:#ffffff10;
+ cursor:pointer;
+ transition:.2s;
+ color:#fff;
+ font-size:11px;
+}
+
+.swatch-color {
+ height:65px;
+ width:100%;
+}
+
+.swatch-name {
+ display:block;
+ padding:9px 4px;
+}
+
+.swatch.selected {
+ border:2px solid #e8d5ac;
+ transform:translateY(-3px);
+ box-shadow:0 5px 15px #0005;
+}
+
+.range-wrap {
+ background:#ffffff09;
+ border-radius:12px;
+ padding:18px;
+ margin-top:15px;
+}
+
+input[type=range] {
+ width:100%;
+ accent-color:var(--gold);
+ margin:15px 0;
+ cursor:pointer;
+}
+
+.range-value {
+ color:var(--gold);
+ font-weight:700;
+}
+
+select {
+ width:100%;
+ padding:14px;
+ background:#33282c;
+ color:var(--cream);
+ border:1px solid #a88c76;
+ border-radius:10px;
+}
+
+.actions {
+ text-align:center;
+ padding:30px;
+}
+
+.main-btn {
+ padding:17px 35px;
+ background:var(--gold);
+ color:#291d1c;
+ border:0;
+ border-radius:40px;
+ font-weight:700;
+ letter-spacing:1px;
+ cursor:pointer;
+ transition:.3s;
+}
+
+.main-btn:hover {
+ background:#e1c28b;
+ transform:translateY(-3px);
+ box-shadow:0 8px 25px #0004;
+}
+
+#result {display:none}
+
+.report {
+ background:linear-gradient(140deg,#f1e7d9,#e4d8c7);
+ color:#332b29;
+ border-radius:20px;
+ padding:35px;
+ margin:20px 0;
+}
+
+.report h2 {
+ font-family:'Playfair Display',serif;
+ color:#622c3d;
+ font-size:32px;
+ margin-bottom:15px;
+}
+
+.report h3 {
+ color:#53634e;
+ font-family:'Playfair Display',serif;
+ font-size:21px;
+ margin:25px 0 8px;
+}
+
+.report p {
+ line-height:1.85;
+ font-size:14px;
+ margin-bottom:10px;
+}
+
+.report .tag {
+ display:inline-block;
+ background:#ded1bf;
+ padding:7px 12px;
+ border-radius:20px;
+ margin:4px;
+ font-size:12px;
+}
+
+.insight {
+ border-left:3px solid #9d7350;
+ padding:12px 17px;
+ margin:17px 0;
+ background:#ffffff65;
+}
+
+.report-actions {
+ display:flex;
+ flex-wrap:wrap;
+ gap:12px;
+ justify-content:center;
+ margin:20px;
+}
+
+footer {
+ text-align:center;
+ padding:30px;
+ color:#bba99c;
+ font-size:12px;
+}
+
+@media(max-width:600px) {
+ .section {padding:21px}
+ .report {padding:22px}
+ header {padding-top:50px}
+}
+@media print {
+ body {background:white;color:#222}
+ header,.intro,.section,.actions,footer,.report-actions {display:none!important}
+ #result {display:block!important}
+ .report {background:white;padding:10px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="eyebrow">An experience in self-discovery</div>
+ <h1>persona.</h1>
+ <p>Not just who you are, but what makes you feel like yourself.</p>
+</header>
+
+<div class="container">
+
+<div class="intro">
+ YOUR TASTES · YOUR SENSES · YOUR THOUGHTS · YOUR RHYTHM
+</div>
+
+<!-- 01 -->
+<div class="section">
+<div class="number">01 — INTERESTS</div>
+<h2>What makes you feel alive?</h2>
+<p>Select all the activities you naturally gravitate towards.</p>
+<div class="options" data-name="likes" data-multi>
+</div>
+</div>
+
+<!-- 02 -->
+<div class="section">
+<div class="number">02 — SOCIAL WORLD</div>
+<h2>Your kind of connection</h2>
+
+<div class="question">
+<div class="question-title">How do you prefer spending time with people?</div>
+<div class="options" data-name="social">
+<button class="option">One-on-one conversations</button>
+<button class="option">Small close-knit groups</button>
+<button class="option">Large social gatherings</button>
+<button class="option">A mix depending on my mood</button>
+<button class="option">I prefer my own company</button>
+</div>
+</div>
+
+<div class="question">
+<div class="question-title">After a socially demanding day, what helps?</div>
+<div class="options" data-name="recovery">
+<button class="option">Complete solitude</button>
+<button class="option">Quiet time with someone close</button>
+<button class="option">Music or entertainment</button>
+<button class="option">Going outside</button>
+<button class="option">I still want to socialise</button>
+</div>
+</div>
+
+<div class="question">
+<div class="question-title">Which environment feels most comfortable?</div>
+<div class="options" data-name="environment">
+<button class="option">Quiet and peaceful</button>
+<button class="option">Lively and energetic</button>
+<button class="option">Creative and artistic</button>
+<button class="option">Organised and predictable</button>
+<button class="option">Open and outdoorsy</button>
+</div>
+</div>
+</div>
+
+<!-- 03 -->
+<div class="section">
+<div class="number">03 — COLOUR PSYCHOLOGY</div>
+<h2>Colours that feel like you</h2>
+<p>Choose the colours you are naturally drawn to. Pick as many as you like.</p>
+
+<h3 style="margin:20px 0 13px;color:#d9bb94">Jewel tones</h3>
+<div class="palette" data-name="jewel" data-multi>
+</div>
+
+<h3 style="margin:25px 0 13px;color:#d9bb94">Earthy & rich Pinterest tones</h3>
+<div class="palette" data-name="earthy" data-multi>
+</div>
+
+<h3 style="margin:25px 0 13px;color:#d9bb94">Bright & expressive</h3>
+<div class="palette" data-name="bright" data-multi>
+</div>
+
+<h3 style="margin:25px 0 13px;color:#d9bb94">Soft & muted</h3>
+<div class="palette" data-name="soft" data-multi>
+</div>
+</div>
+
+<!-- 04 -->
+<div class="section">
+<div class="number">04 — FLAVOUR IDENTITY</div>
+<h2>Flavours you crave</h2>
+<p>Which flavours bring you the most satisfaction?</p>
+<div class="options" data-name="flavors" data-multi>
+<button class="option">Sweet</button>
+<button class="option">Spicy</button>
+<button class="option">Tangy / Sour</button>
+<button class="option">Bitter</button>
+<button class="option">Salty</button>
+<button class="option">Umami / Savoury</button>
+<button class="option">Creamy & Rich</button>
+<button class="option">Fresh & Light</button>
+</div>
+</div>
+
+<!-- 05 -->
+<div class="section">
+<div class="number">05 — SENSORY COMFORT</div>
+<h2>Scents that feel like home</h2>
+<p>Forget perfume preferences for a moment. Think about smells that make you feel calm, safe, relaxed or grounded.</p>
+
+<div class="options" data-name="comfortScents" data-multi>
+<button class="option">Rain on dry earth</button>
+<button class="option">Freshly washed linen</button>
+<button class="option">Warm vanilla</button>
+<button class="option">Lavender</button>
+<button class="option">Freshly cut grass</button>
+<button class="option">Sandalwood</button>
+<button class="option">Fresh citrus</button>
+<button class="option">Rose petals</button>
+<button class="option">Ocean breeze</button>
+<button class="option">Green tea</button>
+<button class="option">Old books and paper</button>
+<button class="option">Warm spices</button>
+<button class="option">Wood smoke</button>
+<button class="option">Clean earthy scents</button>
+<button class="option">Unscented environments</button>
+</div>
+
+<div class="question">
+<div class="question-title">How do you feel around strong fragrances?</div>
+<div class="options" data-name="fragranceSensitivity">
+<button class="option">I enjoy strong fragrances</button>
+<button class="option">I prefer subtle scents</button>
+<button class="option">They can become overwhelming</button>
+<button class="option">It depends on the fragrance</button>
+</div>
+</div>
+</div>
+
+<!-- 06 -->
+<div class="section">
+<div class="number">06 — YOUR DAILY RHYTHM</div>
+<h2>When do you feel most yourself?</h2>
+
+<div class="question">
+<div class="question-title">When does your mind feel most active?</div>
+<div class="options" data-name="timing">
+<button class="option">Early morning</button>
+<button class="option">Late morning</button>
+<button class="option">Afternoon</button>
+<button class="option">Evening</button>
+<button class="option">Late night</button>
+<button class="option">It changes daily</button>
+</div>
+</div>
+
+<div class="question">
+<div class="question-title">How do you feel about plans changing suddenly?</div>
+<div class="options" data-name="changes">
+<button class="option">I enjoy spontaneity</button>
+<button class="option">I adapt quite easily</button>
+<button class="option">I need time to adjust</button>
+<button class="option">I find sudden changes stressful</button>
+</div>
+</div>
+</div>
+
+<!-- 07 -->
+<div class="section">
+<div class="number">07 — ENERGY & FOCUS</div>
+<h2>Understanding your energy</h2>
+
+<div class="question">
+<div class="question-title">How would you describe your usual energy?</div>
+<div class="options" data-name="energy">
+<button class="option">High and constantly active</button>
+<button class="option">Moderate and steady</button>
+<button class="option">Calm and low-key</button>
+<button class="option">Changes dramatically</button>
+</div>
+</div>
+
+<div class="question">
+<div class="question-title">When working on something interesting, what happens?</div>
+<div class="options" data-name="focus">
+<button class="option">I can focus for hours</button>
+<button class="option">I switch between multiple interests</button>
+<button class="option">I get deeply absorbed and lose track of time</button>
+<button class="option">I need frequent breaks</button>
+<button class="option">It depends on the task</button>
+</div>
+</div>
+
+<div class="question">
+<div class="question-title">What makes it easier to concentrate?</div>
+<div class="options" data-name="concentration">
+<button class="option">Complete silence</button>
+<button class="option">Background music</button>
+<button class="option">A little movement or activity</button>
+<button class="option">A structured environment</button>
+<button class="option">Changing surroundings</button>
+</div>
+</div>
+
+<div class="question">
+<div class="question-title">How do you experience busy environments?</div>
+<div class="options" data-name="stimulation">
+<button class="option">I enjoy lots of activity</button>
+<button class="option">I am comfortable with moderate stimulation</button>
+<button class="option">Noise and activity can tire me</button>
+<button class="option">I need quiet to feel comfortable</button>
+<button class="option">It depends on my mood</button>
+</div>
+</div>
+
+<div class="question">
+<div class="question-title">How do you approach repetitive or familiar routines?</div>
+<div class="options" data-name="routine">
+<button class="option">I find them comforting</button>
+<button class="option">I like a balance of routine and variety</button>
+<button class="option">I get bored easily</button>
+<button class="option">I struggle to maintain routines</button>
+</div>
+</div>
+
+<div class="question">
+<div class="question-title">When several things need your attention at once:</div>
+<div class="options" data-name="overload">
+<button class="option">I organise and tackle them one by one</button>
+<button class="option">I jump between tasks</button>
+<button class="option">I feel overwhelmed and need a pause</button>
+<button class="option">I work better under pressure</button>
+</div>
+</div>
+
+<div class="question">
+<div class="question-title">Are certain textures, sounds or lights particularly noticeable to you?</div>
+<div class="options" data-name="sensory">
+<button class="option">I notice them very strongly</button>
+<button class="option">Some specific ones bother me</button>
+<button class="option">I rarely pay attention to them</button>
+<button class="option">I actively seek certain sensory experiences</button>
+<button class="option">It varies depending on the day</button>
+</div>
+</div>
+
+<div class="question">
+<div class="question-title">When explaining something, what feels most natural?</div>
+<div class="options" data-name="communication">
+<button class="option">Direct and clear words</button>
+<button class="option">Detailed explanations</button>
+<button class="option">Stories and examples</button>
+<button class="option">I need time to organise my thoughts</button>
+<button class="option">It depends on the person</button>
+</div>
+</div>
+
+<div class="range-wrap">
+<div class="question-title">How quickly does your social battery usually drain?</div>
+<input type="range" id="battery" min="1" max="10" value="5">
+<div class="range-value" id="batteryLabel">5 / 10</div>
+</div>
+</div>
+
+<!-- 08 -->
+<div class="section">
+<div class="number">08 — INNER WORLD</div>
+<h2>How you process life</h2>
+
+<div class="question">
+<div class="question-title">When making decisions, you usually:</div>
+<div class="options" data-name="decisions">
+<button class="option">Follow logic</button>
+<button class="option">Trust intuition</button>
+<button class="option">Consider everyone's emotions</button>
+<button class="option">Analyse every possibility</button>
+</div>
+</div>
+
+<div class="question">
+<div class="question-title">What motivates you most?</div>
+<div class="options" data-name="motivation">
+<button class="option">Achievement</button>
+<button class="option">Freedom</button>
+<button class="option">Connection</button>
+<button class="option">Creativity</button>
+<button class="option">Learning and discovery</button>
+<button class="option">Stability</button>
+</div>
+</div>
+
+<div class="question">
+<div class="question-title">When stressed, what helps you reset?</div>
+<div class="options" data-name="reset" data-multi>
+<button class="option">Being alone</button>
+<button class="option">Talking to someone</button>
+<button class="option">Music</button>
+<button class="option">Movement or exercise</button>
+<button class="option">A familiar routine</button>
+<button class="option">Creative activities</button>
+<button class="option">Nature</button>
+<button class="option">Rest and sleep</button>
+</div>
+</div>
+</div>
+
+<div class="actions">
+<button class="main-btn" id="discover">DISCOVER MY INNER WORLD ✦</button>
+<p style="margin-top:18px;font-size:12px;color:#c5b6a8">
+Your answers are used locally in this demo.
+</p>
+</div>
+
+<div id="result">
+<div class="report" id="report"></div>
+<div class="report-actions">
+<button class="main-btn" onclick="window.print()">PRINT / SAVE REPORT</button>
+<button class="main-btn" onclick="location.reload()">START AGAIN</button>
+</div>
+</div>
+
+</div>
+
+<footer>
+PERSONA AI · An exploration of your unique preferences.
+<br>Not a medical, psychological or diagnostic assessment.
+</footer>
+
+<script>
+
+// ANSWER STORAGE
+const answers = {};
+
+const questions = {
+likes: ["Music","Dance","Reading","Writing","Art","Photography",
+"Technology","Travelling","Nature","Cooking","Fashion",
+"Gaming","Learning","Fitness","Socialising","Collecting things"],
+
+jewel: [
+["Ruby","#9B111E"],["Emerald","#046307"],
+["Sapphire","#0F52BA"],["Amethyst","#9966CC"],
+["Burgundy","#800020"],["Teal","#008080"],
+["Deep Plum","#51233B"],["Midnight Blue","#191970"],
+["Wine","#722F37"],["Forest Green","#234F32"]],
+
+earthy: [
+["Terracotta","#C66B4E"],["Burnt Orange","#CC5500"],
+["Olive","#708238"],["Dark Sage","#66745C"],
+["Moss","#697B50"],["Mustard","#D4A017"],
+["Chocolate","#6B4226"],["Clay","#B66A50"],
+["Dusty Rose","#C08081"],["Warm Taupe","#9B8779"],
+["Sand","#C2A887"],["Cream","#F2E6CE"]],
+
+bright: [
+["Cobalt","#0047AB"],["Electric Blue","#0066FF"],
+["Hot Pink","#FF1493"],["Fuchsia","#FF00FF"],
+["Coral","#FF7F50"],["Tangerine","#F28500"],
+["Lime","#BFFF00"],["Chartreuse","#7FFF00"],
+["Sunshine Yellow","#FFD700"],["Turquoise","#40E0D0"]],
+
+soft: [
+["Powder Blue","#B0C4DE"],["Baby Pink","#F4C2C2"],
+["Lilac","#C8A2C8"],["Butter Yellow","#F5E6A8"],
+["Mint","#B5EAD7"],["Sage","#A3B18A"],
+["Lavender","#DCD0FF"],["Peach","#FFCBA4"],
+["Periwinkle","#CCCCFF"],["Mauve","#B784A7"]]
+};
+
+function setupMulti(name, values) {
+ const group = document.querySelector(`[data-name="${name}"]`);
+ values.forEach(v => {
+   const btn = document.createElement("button");
+   btn.className = "option";
+   btn.textContent = v;
+   group.appendChild(btn);
+ });
+}
+
+// Populate interests
+setupMulti("likes", questions.likes);
+
+// Populate colour palettes
+["jewel","earthy","bright","soft"].forEach(name => {
+ const group = document.querySelector(`[data-name="${name}"]`);
+ questions[name].forEach(([label,color]) => {
+   const btn = document.createElement("button");
+   btn.className = "swatch";
+   btn.innerHTML = `<div class="swatch-color" style="background:${color}"></div>
+   <span class="swatch-name">${label}</span>`;
+   btn.dataset.value = label;
+   group.appendChild(btn);
+ });
+});
+
+// Selection handling
+document.querySelectorAll(".options,.palette").forEach(group => {
+ const name = group.dataset.name;
+ const multi = group.hasAttribute("data-multi");
+
+ answers[name] = [];
+
+ group.addEventListener("click", e => {
+   const btn = e.target.closest(".option,.swatch");
+   if(!btn || !group.contains(btn)) return;
+
+   if(!multi) {
+     group.querySelectorAll(".selected").forEach(b =>
+       b.classList.remove("selected"));
+     answers[name] = [];
+   }
+
+   const value = btn.dataset.value ||
+                 btn.textContent.trim();
+
+   if(btn.classList.contains("selected")) {
+     btn.classList.remove("selected");
+     answers[name] = answers[name].filter(x => x !== value);
+   } else {
+     btn.classList.add("selected");
+     if(!answers[name].includes(value))
+       answers[name].push(value);
+   }
+ });
+});
+
+// Battery
+document.getElementById("battery").addEventListener("input",e=>{
+ document.getElementById("batteryLabel").textContent =
+ e.target.value + " / 10";
+});
+
+// REPORT HELPERS
+function get(name) {
+ return answers[name] || [];
+}
+
+function first(name) {
+ return get(name)[0] || "";
+}
+
+function has(name,value) {
+ return get(name).includes(value);
+}
+
+function tags(name) {
+ return get(name).map(x=>`<span class="tag">${x}</span>`).join("");
+}
+
+function paragraph(name) {
+ return get(name).length ? get(name).join(", ") : "Not selected";
+}
+
+// GENERATE REPORT
+function analyse() {
+
+ const required = [
+ "likes","social","recovery","environment",
+ "jewel","earthy","bright","soft",
+ "flavors","comfortScents","fragranceSensitivity",
+ "timing","changes","energy","focus",
+ "concentration","stimulation","routine","overload",
+ "sensory","communication","decisions","motivation","reset"
+ ];
+
+ const missing = required.filter(k=>!get(k).length);
+
+ if(missing.length) {
+   alert("Please answer all questions before generating your report.");
+   return;
+ }
+
+ const battery = Number(document.getElementById("battery").value);
+
+ // Interpret combinations, not individual answers as diagnoses
+ let profile, intro;
+
+ if(has("social","I prefer my own company") &&
+    has("environment","Quiet and peaceful")) {
+   profile = "The Reflective Explorer";
+   intro = "You appear to value depth, independent exploration and meaningful moments of quiet. You may prefer a smaller number of enriching experiences over constant stimulation.";
+ }
+ else if(has("motivation","Creativity") &&
+         has("likes","Art")) {
+   profile = "The Creative Visionary";
+   intro = "You appear drawn to originality, imagination and personal expression. You may enjoy discovering new ideas and turning ordinary experiences into something distinctive.";
+ }
+ else if(has("motivation","Achievement") &&
+         has("decisions","Analyse every possibility")) {
+   profile = "The Purposeful Strategist";
+   intro = "You seem to value progress, thoughtful decisions and a sense of direction. You may feel most fulfilled when your efforts have a meaningful outcome.";
+ }
+ else if(has("social","Large social gatherings") ||
+         has("energy","High and constantly active")) {
+   profile = "The Vibrant Connector";
+   intro = "You seem to enjoy activity, shared experiences and opportunities to engage with the world around you. Social interaction and variety may be important parts of your everyday life.";
+ }
+ else {
+   profile = "The Balanced Individualist";
+   intro = "You appear to appreciate flexibility, different experiences and the ability to adjust to your surroundings. Your preferences may shift according to the situation and your available energy.";
+ }
+
+ // SOCIAL PROFILE
+ let socialReport = {
+ "One-on-one conversations":"You may prefer depth and individual attention when building connections.",
+ "Small close-knit groups":"You may find comfort in familiar people and smaller social settings.",
+ "Large social gatherings":"You may enjoy shared excitement and meeting different people.",
+ "A mix depending on my mood":"Your social needs may be context-dependent.",
+ "I prefer my own company":"Independent time may be an important part of your well-being."
+ }[first("social")];
+
+ // FOCUS PROFILE
+ let focusReport = {
+ "I can focus for hours":"You report being able to sustain attention on certain tasks.",
+ "I switch between multiple interests":"You may enjoy variety and moving between different topics.",
+ "I get deeply absorbed and lose track of time":"You describe periods of deep absorption in interesting activities.",
+ "I need frequent breaks":"Shorter work periods and planned breaks may suit your preferences.",
+ "It depends on the task":"Your concentration appears to vary with the activity."
+ }[first("focus")];
+
+ // SENSORY PROFILE
+ let sensoryReport = {
+ "I notice them very strongly":"You describe heightened awareness of sensory details.",
+ "Some specific ones bother me":"Your sensory comfort may depend on the particular stimulus.",
+ "I rarely pay attention to them":"Sensory details may not be a major consideration in your daily experience.",
+ "I actively seek certain sensory experiences":"You may enjoy particular textures, sounds or other sensory experiences.",
+ "It varies depending on the day":"Your sensory preferences may change with context or energy."
+ }[first("sensory")];
+
+ // ROUTINE PROFILE
+ let routineReport = {
+ "I find them comforting":"Familiarity and predictability may help you feel settled.",
+ "I like a balance of routine and variety":"You may appreciate structure with room for exploration.",
+ "I get bored easily":"Novelty and variation may help maintain your interest.",
+ "I struggle to maintain routines":"Flexible systems and small achievable steps may be more comfortable."
+ }[first("routine")];
+
+ // CHANGES PROFILE
+ let changeReport = {
+ "I enjoy spontaneity":"You may appreciate freedom and unexpected opportunities.",
+ "I adapt quite easily":"You describe a relatively flexible approach to changing plans.",
+ "I need time to adjust":"A little preparation may make transitions more comfortable.",
+ "I find sudden changes stressful":"Predictability and advance notice may be particularly helpful."
+ }[first("changes")];
+
+ // DECISION PROFILE
+ let decisionReport = {
+ "Follow logic":"You may prefer structured reasoning and evidence.",
+ "Trust intuition":"You may rely on instinct and personal impressions.",
+ "Consider everyone's emotions":"You may give considerable importance to interpersonal impact.",
+ "Analyse every possibility":"You may enjoy examining alternatives before deciding."
+ }[first("decisions")];
+
+ // ENERGY PROFILE
+ let energyReport = {
+ "High and constantly active":"You report a preference for active and stimulating days.",
+ "Moderate and steady":"A consistent pace may be your preferred rhythm.",
+ "Calm and low-key":"You may appreciate a less demanding and more relaxed pace.",
+ "Changes dramatically":"Your energy appears to vary throughout the day."
+ }[first("energy")];
+
+ // RECOMMENDATIONS
+ let suggestions = [];
+
+ if(has("concentration","Complete silence"))
+   suggestions.push("Try creating a quieter workspace for focused tasks.");
+
+ if(has("concentration","Background music"))
+   suggestions.push("Experiment with playlists that support your concentration.");
+
+ if(has("changes","I need time to adjust") ||
+    has("changes","I find sudden changes stressful"))
+   suggestions.push("Try using gentle reminders and transition time between activities.");
+
+ if(has("routine","I find them comforting"))
+   suggestions.push("Build a few familiar rituals into your day.");
+
+ if(has("routine","I get bored easily"))
+   suggestions.push("Add small changes and new activities to repetitive routines.");
+
+ if(battery <= 3)
+   suggestions.push("Protect some uninterrupted personal recharge time.");
+
+ if(has("stimulation","Noise and activity can tire me") ||
+    has("stimulation","I need quiet to feel comfortable"))
+   suggestions.push("Identify a quiet place where you can take breaks from busy environments.");
+
+ if(suggestions.length===0)
+   suggestions.push("Experiment with different routines and notice what makes you feel most comfortable.");
+
+ const report = `
+ <div style="text-align:center;border-bottom:1px solid #b59a7a;padding-bottom:25px">
+ <p style="letter-spacing:4px;color:#9b7654">YOUR PERSONAL DISCOVERY REPORT</p>
+ <h2>${profile}</h2>
+ <p>${intro}</p>
+ <p style="font-size:12px;color:#8a715c">Generated from your selected preferences</p>
+ </div>
+
+ <h3>01. Your personality landscape</h3>
+ <p>${intro} This is a descriptive interpretation of your choices, not a permanent personality label. Different situations may bring out different aspects of you.</p>
+
+ <div class="insight">
+ <b>Your social world</b>
+ <p>${socialReport}</p>
+ <b>Your social recovery preference</b>
+ <p>${first("recovery")}</p>
+ </div>
+
+ <h3>02. Your interests and passions</h3>
+ <p>Your selected interests suggest the activities you may naturally enjoy, return to or want to explore further.</p>
+ ${tags("likes")}
+
+ <h3>03. Your colour universe</h3>
+ <p>Your palette is a reflection of your aesthetic preferences. Your choices may offer inspiration for clothing, interiors, accessories and creative projects.</p>
+ <b>Jewel tones</b><br>${tags("jewel")}
+ <br><b>Earthy tones</b><br>${tags("earthy")}
+ <br><b>Bright colours</b><br>${tags("bright")}
+ <br><b>Soft colours</b><br>${tags("soft")}
+
+ <h3>04. Your sensory comfort profile</h3>
+ <p>The scents you selected are the smells you associate with relaxation, familiarity or comfort. This can help you discover environments and everyday rituals you enjoy.</p>
+ ${tags("comfortScents")}
+ <div class="insight">
+ <b>Fragrance sensitivity</b>
+ <p>${first("fragranceSensitivity")}</p>
+ </div>
+
+ <h3>05. Your flavour identity</h3>
+ <p>Your flavour preferences reveal your culinary tastes and the sensory experiences you enjoy.</p>
+ ${tags("flavors")}
+
+ <h3>06. Your natural rhythm</h3>
+ <p><b>Preferred active time:</b> ${first("timing")}</p>
+ <p><b>Energy pattern:</b> ${energyReport}</p>
+ <p><b>Social battery:</b> ${battery}/10</p>
+ <p><b>Changes and transitions:</b> ${changeReport}</p>
+
+ <h3>07. Focus and attention patterns</h3>
+ <div class="insight">
+ <b>Concentration:</b>
+ <p>${focusReport}</p>
+ <b>Preferred concentration environment:</b>
+ <p>${first("concentration")}</p>
+ <b>Managing multiple tasks:</b>
+ <p>${first("overload")}</p>
+ </div>
+
+ <h3>08. Your sensory and environmental preferences</h3>
+ <p>${sensoryReport}</p>
+ <p><b>Busy environments:</b> ${first("stimulation")}</p>
+ <p><b>Familiar routines:</b> ${routineReport}</p>
+ <p><b>Communication style:</b> ${first("communication")}</p>
+
+ <h3>09. Your thinking and motivation</h3>
+ <p><b>Decision-making:</b> ${decisionReport}</p>
+ <p><b>Primary motivation:</b> ${first("motivation")}</p>
+
+ <h3>10. Your personal comfort blueprint</h3>
+ <p>Based on your answers, these are some practical ideas worth experimenting with:</p>
+ ${suggestions.map(s=>`<div class="insight"><p>${s}</p></div>`).join("")}
+
+ <h3>11. What your answers cannot tell us</h3>
+ <p>Your answers explore individual experiences involving focus, sensory comfort, routines, social interaction and transitions. These experiences can occur in many different people and circumstances. They cannot establish whether someone has ADHD, autism or another condition. A qualified professional would be needed for an assessment.</p>
+
+ <div style="border-top:1px solid #b59a7a;margin-top:30px;padding-top:20px;text-align:center">
+ <h3>Your personality is not a box.</h3>
+ <p>It is a collection of experiences, preferences, needs and possibilities. Let yourself change, discover and grow.</p>
+ <p style="color:#997b5c;font-size:12px">PERSONA AI · DISCOVER YOURSELF</p>
+ </div>
+ `;
+
+ document.getElementById("report").innerHTML = report;
+ document.getElementById("result").style.display = "block";
+ document.getElementById("result").scrollIntoView({behavior:"smooth"});
+}
+
+document.getElementById("discover").addEventListener("click",analyse);
+
+</script>
+</body>
+</html>
